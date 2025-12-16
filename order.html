@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hami Minimarket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0; padding:0; font-family:'Open Sans', sans-serif; background:#f5f7fa; color:#333; line-height:1.6; min-height:100vh; display:flex; flex-direction:column;">
+
+<!-- Header -->
+<header style="background:linear-gradient(90deg,green,#00a8cc); color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 25px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+  <div style="font-size:1.4rem; font-weight:700; font-family:'Roboto Condensed',sans-serif;">Hami MiniMarket</div>
+  <div>
+    <a href="index.html" style="color:white; text-decoration:none; background:rgba(255,255,255,0.15); padding:8px 15px; border-radius:8px; transition:all 0.3s ease;"
+       onmouseover="this.style.background='white'; this.style.color='#0c7b93';"
+       onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.color='white';">Back to Shop</a>
+  </div>
+</header>
+
+<!-- Main Container -->
+<main style="flex:1; max-width:800px; margin:40px auto; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05); padding:30px;">
+  <h1 style="font-size:1.8rem; color:rgb(0, 133, 154); text-align:center; margin-bottom:25px; font-family:'Roboto Condensed',sans-serif;">Order Summary</h1>
+  
+  <!-- Summary List -->
+  <div id="summary-list"></div>
+  
+  <!-- Order Totals -->
+  <div style="border-top:2px solid #eee; margin-top:25px; padding-top:15px;">
+    <div style="display:flex; justify-content:space-between; font-size:1rem; margin-bottom:8px;">Subtotal: <span id="o-subtotal" style="font-weight:600; color:#0c7b93;">0.00</span></div>
+    <div style="display:flex; justify-content:space-between; font-size:1rem; margin-bottom:8px;">Tax (5%): <span id="o-tax" style="font-weight:600; color:#0c7b93;">0.00</span></div>
+    <div style="display:flex; justify-content:space-between; font-size:1rem; margin-bottom:8px;">Discount: <span id="o-discount" style="font-weight:600; color:#0c7b93;">0.00</span></div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; font-weight:700; color:#0c7b93; font-size:1.1rem; border-top:2px solid #ddd; padding-top:12px; margin-top:15px;">
+    Final Total: <span id="o-total" style="font-weight:700; color:#0c7b93;">0.00</span>
+  </div>
+
+  <!-- Confirm Button -->
+  <button id="o-confirm" style="display:block; width:100%; margin-top:25px; background:rgb(23, 171, 185); color:white; border:none; border-radius:10px; padding:14px 0; font-size:1.1rem; font-weight:600; cursor:pointer; transition:all 0.3s ease;"
+    onmouseover="this.style.background='#00a8cc'; this.style.transform='translateY(-2px)';"
+    onmouseout="this.style.background='#0c7b93'; this.style.transform='translateY(0)';">Confirm Order</button>
+</main>
+
+<script type="module">
+import { loadCart } from './js/storage.js';
+
+const TAX_RATE = 0.05;
+const DISCOUNT_THRESHOLD = 50; 
+const DISCOUNT_RATE = 0.10; 
+
+function format(n){ return n.toFixed(2); }
+const cart = loadCart();
+const summaryList = document.getElementById('summary-list');
+const oSubtotal = document.getElementById('o-subtotal');
+const oTax = document.getElementById('o-tax');
+const oTotal = document.getElementById('o-total');
+const oDiscount = document.getElementById('o-discount');
+
+if(!cart || cart.items.length === 0){
+  summaryList.innerHTML = '<p style="text-align:center; color:#888;">Your cart is empty.</p>';
+} else {
+  const ul = document.createElement('ul');
+  ul.style.listStyle = 'none';
+  cart.items.forEach(item => {
+    const li = document.createElement('li');
+    li.style.display = 'flex';
+    li.style.alignItems = 'center';
+    li.style.justifyContent = 'space-between';
+    li.style.background = '#f9fafc';
+    li.style.borderRadius = '10px';
+    li.style.marginBottom = '15px';
+    li.style.padding = '12px 18px';
+    li.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+    li.style.transition = 'transform 0.2s ease';
+    li.onmouseover = () => li.style.transform = 'translateY(-3px)';
+    li.onmouseout = () => li.style.transform = 'translateY(0)';
+    
+    const img = document.createElement('img');
+    img.src = item.img;
+    img.style.width = '60px';
+    img.style.height = '60px';
+    img.style.borderRadius = '8px';
+    img.style.objectFit = 'cover';
+    img.style.marginRight = '15px';
+    img.style.border = '1px solid #ddd';
+    
+    li.innerHTML = `${item.name} — ${item.qty} × $${format(item.price)} = $${format(item.price * item.qty)}`;
+    li.prepend(img);
+    ul.appendChild(li);
+  });
+  summaryList.appendChild(ul);
+
+  const subtotal = cart.items.reduce((s,i)=> s + i.price * i.qty, 0);
+  const tax = subtotal * TAX_RATE;
+  let discount = 0;
+  if(subtotal > DISCOUNT_THRESHOLD) discount = subtotal * DISCOUNT_RATE;
+  const total = subtotal + tax - discount;
+
+  oSubtotal.textContent = format(subtotal);
+  oTax.textContent = format(tax);
+  oDiscount.textContent = format(discount);
+  oTotal.textContent = format(total);
+}
+
+document.getElementById('o-confirm').addEventListener('click', ()=>{
+  alert('Order confirmed (demo). Thank you!');
+  localStorage.removeItem('hami_cart');
+  window.location.href = 'index.html';
+});
+</script>
+</body>
+</html>

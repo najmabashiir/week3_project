@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hami MiniMarket — Product Catalog</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+</head>
+<body>
+ 
+  <header class="site-header">
+    <div class="brand">
+      <img src="imeges/image.png" alt="Hami logo" class="logo">
+      <div>
+        <h1>Hami MiniMarket</h1>
+        <small>Fresh • Local • Trusted</small>
+      </div>
+    </div>
+
+
+    <div class="nav-actions">
+      <input id="searchInput" class="search" type="text" placeholder="Search products..." />
+      <button id="cartToggle" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+      <button id="hamburger" class="hamburger">☰</button>
+    </div>
+  </header>
+
+  <section class="filters">
+    <div class="category-group" role="tablist" aria-label="Category filters">
+      <button class="category-btn active" data-category="all">All</button>
+      <button class="category-btn" data-category="fruits">Fruits</button>
+      <button class="category-btn" data-category="vegetables">Vegetables</button>
+    </div>
+
+   
+
+
+    <div class="price-group">
+      <label for="priceRange">Max Price: <span id="priceValue">$20</span></label>
+      <input id="priceRange" type="range" min="0" max="20" step="0.5" value="20">
+    </div>
+  </section>
+
+    <section id="catalog" class="catalog"> 
+    </section>
+
+    
+    
+  </main>
+
+
+
+  <button id="backToTop" title="Back to top">⬆</button>
+
+  <aside id="miniCart" class="mini-cart">
+    <div class="mini-cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart">✖</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty">Cart is empty</p>
+    </div>
+    <div class="mini-cart-footer">
+      <div class="total">Total: $<span id="cartTotal">0.00</span></div>
+      <div>
+    <a href="order.html" style="color:white; text-decoration:none; background:rgba(255,255,255,0.15); padding:8px 15px; border-radius:8px; transition:all 0.3s ease;"
+       onmouseover="this.style.background='white'; this.style.color='#0c7b93';"
+       onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.color='white';">Order-Summary</a>
+  </div>
+      <!-- <button id="checkoutBtn" class="checkout">Checkout</button> -->
+    </div>
+  </aside>
+
+  <footer>
+  <p>© 2025 Hami MiniMarket | All rights reserved</p>
+
+  <div class="socials">
+    <a href="#" aria-label="Facebook" target="_blank">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="#" aria-label="Instagram" target="_blank">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="#" aria-label="X (Twitter)" target="_blank">
+      <i class="fab fa-x-twitter"></i>
+    </a>
+  </div>
+
+  <button id="backToTop">⬆</button>
+</footer>
+
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
